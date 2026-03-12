@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediksi Tingkat Stress Mahasiswa STIKOM Ambon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <p class="badge">STIKOM Ambon</p>
+        <h1>Prediksi Tingkat Stress Mahasiswa</h1>
+        <p class="subtitle">
+          Sistem prediksi tingkat stress mahasiswa berbasis machine learning
+          menggunakan data kuesioner PSS-10, keluarga, gaya hidup, dan akademik.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Informasi Sistem</h3>
+        <div class="info-item">
+          <span>Algoritma</span>
+          <strong>Random Forest</strong>
+        </div>
+        <div class="info-item">
+          <span>Jumlah Fitur</span>
+          <strong>19</strong>
+        </div>
+        <div class="info-item">
+          <span>Target</span>
+          <strong>Kategori Stress</strong>
+        </div>
+        <div class="info-item">
+          <span>Status</span>
+          <strong>Aktif</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="form-section">
+        <div class="section-header">
+          <h2>Form Kuesioner</h2>
+          <p>Isi seluruh pertanyaan berikut sesuai kondisi Anda.</p>
+        </div>
+
+        <form id="stressForm" class="question-list">
+          <div class="question">
+            <label>1. Seberapa sering Anda merasa tidak dapat mengendalikan hal-hal penting dalam hidup Anda?</label>
+            <select name="VAR001" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>2. Seberapa sering Anda merasa gugup dan stres?</label>
+            <select name="VAR002" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>3. Seberapa sering Anda merasa bahwa Anda berhasil menghadapi masalah dengan baik?</label>
+            <select name="VAR003" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>4. Seberapa sering Anda merasa bahwa hal-hal berjalan sesuai keinginan Anda?</label>
+            <select name="RVAR4" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>5. Seberapa sering Anda merasa bahwa Anda tidak mampu mengendalikan kesulitan hidup?</label>
+            <select name="RVAR5" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>6. Seberapa sering Anda merasa yakin bahwa Anda dapat menangani masalah pribadi Anda?</label>
+            <select name="VAR006" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>7. Seberapa sering Anda merasa bahwa masalah menumpuk sehingga Anda tidak dapat mengatasinya?</label>
+            <select name="RVAR7" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>8. Seberapa sering Anda merasa bahwa segala sesuatu di luar kendali Anda?</label>
+            <select name="RVAR8" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>9. Seberapa sering Anda merasa bahwa Anda mampu mengendalikan gangguan dalam hidup Anda?</label>
+            <select name="VAR009" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>10. Seberapa sering Anda merasa kesulitan untuk menghadapi semua hal yang harus dilakukan?</label>
+            <select name="VAR010" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Tidak Pernah</option>
+              <option value="1">1 - Jarang</option>
+              <option value="2">2 - Kadang-kadang</option>
+              <option value="3">3 - Sering</option>
+              <option value="4">4 - Sangat Sering</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>11. Saya merasa tidak mendapat dukungan emosional dari keluarga saat menghadapi masalah.</label>
+            <select name="VAR011" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>12. Terjadi konflik antara anggota keluarga saya dalam beberapa bulan terakhir.</label>
+            <select name="VAR012" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>13. Saya harus mengambil tanggung jawab lebih besar di rumah dibanding sebelumnya.</label>
+            <select name="VAR013" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>14. Saya rutin mengonsumsi makanan sehat setiap hari.</label>
+            <select name="RVAR14" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>15. Saya mampu mengatasi situasi yang membuat saya stres.</label>
+            <select name="RVAR15" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>16. Saya mengatur waktu tidur saya dengan baik setiap hari.</label>
+            <select name="RVAR16" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>17. Saya mengalami gangguan tidur karena memikirkan masalah akademik.</label>
+            <select name="VAR017" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>18. Saya sulit membagi waktu antara perkuliahan dan kehidupan pribadi.</label>
+            <select name="VAR018" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="question">
+            <label>19. Saya merasa tekanan dari orang tua atau dosen untuk berprestasi lebih baik.</label>
+            <select name="VAR019" required>
+              <option value="">Pilih jawaban</option>
+              <option value="0">0 - Sangat Tidak Setuju</option>
+              <option value="1">1 - Tidak Setuju</option>
+              <option value="2">2 - Netral</option>
+              <option value="3">3 - Setuju</option>
+              <option value="4">4 - Sangat Setuju</option>
+            </select>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="submitBtn">Prediksi Tingkat Stress</button>
+            <button type="reset" class="secondary-btn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="result-section">
+        <div class="result-card">
+          <h2>Hasil Prediksi</h2>
+          <p class="result-desc">Setelah semua pertanyaan diisi, hasil prediksi akan tampil di sini.</p>
+
+          <div id="hasilBox" class="hasil-box default">
+            <p class="hasil-label">Status</p>
+            <h3 id="hasil">Belum ada hasil</h3>
+            <p id="saran" class="saran-text">Saran akan muncul setelah prediksi dilakukan.</p>
+          </div>
+
+          <div class="legend">
+            <div><span class="dot low"></span> Low</div>
+            <div><span class="dot moderate"></span> Moderate</div>
+            <div><span class="dot high"></span> High</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
